@@ -335,7 +335,7 @@ Hook ClassLoader具体做了如下事情。
 
 >如果split APKs某Activity的`exported`熟悉为true，那么该Activity可能会在split未安装的情况下被外界调起。当出现这种情况时，Qigsaw返回空Activity类防止进程崩溃。
 
-接着，我们介绍如何通过Tinker Patch热更新split APKs。
+国内很多App都接入Tinker用于修复线上bug，爱奇艺同样也接入。Qigsaw本身提供热更新能力，但在实际开发过程中发现，Qigsaw能借助Tinker Patch热更新split APKs，提升开发效率。
 
 ![split_info_json_in_base](images/split_info_json_in_base.png)
 

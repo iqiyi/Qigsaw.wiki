@@ -339,7 +339,7 @@ Hook ClassLoader具体做了如下事情。
 
 ![split_info_json_in_base](images/split_info_json_in_base.png)
 
-Qigsaw在打包过程中会生成关于包含split信息的`.json`文件，该文件存在base APK的assets目录下。其命名规则为`App版本号_Split信息版本号.json`。
+Qigsaw在打包过程中会生成关于包含split信息的`.json`文件，该文件存储在base APK的assets目录下。其命名规则为`App版本号_Split信息版本号.json`。
 
 json文件记录的内容如下。
 

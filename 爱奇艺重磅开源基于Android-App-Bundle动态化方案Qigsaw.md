@@ -301,7 +301,7 @@ Android App Bundle这种处理方式不支持Manifest更新，例如新增四大
 
 4. 当安装完成以后，爱奇艺App就可以使用游戏APK。
 
-Qigsaw下载、安装split APKs均在主进程处理，split APKs的加载则发生在X进程。Qigsaw安装、加载split APKs原则是，哪个进程发起split APKs安装请求，就在哪个进程加载split APKs。
+Qigsaw下载、安装split APKs均在主进程处理，split APKs的加载则发生在`X`进程。Qigsaw安装、加载split APKs原则是，哪个进程发起split APKs安装请求，就在哪个进程加载split APKs。
 
 ### Qigsaw拓展功能
 
@@ -336,7 +336,7 @@ Hook ClassLoader具体做了如下事情。
 
 ## Qigsaw的未来希望有你参与
 
-Qigsaw在2019年1月正式在爱奇艺App上线，半年间经过数亿用户验证，由Qigsaw引起的崩溃率占总崩溃率已不足千分之一。在爱奇艺App中，小程序以及小游戏框架均有Qigsaw动态加载，目前已推广至全公司五个业务线团队使用。在2019年6月26日，Qigsaw已正式对外开源，地址是：https://github.com/iqiyi/Qigsaw。
+Qigsaw在2019年1月正式在爱奇艺App上线，半年间经过数亿用户验证，由Qigsaw引起的崩溃率占总崩溃率已不足千分之一。在爱奇艺App中，小程序以及小游戏框架均有Qigsaw动态加载，目前已推广至全公司五个业务线团队使用。在2019年6月26日，Qigsaw已正式对外开源，地址是：https://github.com/iqiyi/Qigsaw
 
 Qigsaw接入简单，使用方便，从插件信息获取到插件APK下载最后到插件安装，您都不需要关心，即使是插件打包集成与插件分发您也不需要关心，我们统统为您解决，Qigsaw提供一条龙服务让开发者用的舒心、安心。
 

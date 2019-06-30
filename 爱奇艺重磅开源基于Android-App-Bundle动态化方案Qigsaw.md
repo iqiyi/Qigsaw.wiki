@@ -336,11 +336,11 @@ Hook ClassLoader具体做了如下事情。
 
 ## Qigsaw的未来希望有你参与
 
-Qigsaw在2019年1月正式在爱奇艺App上线，半年间经过数亿用户验证，由Qigsaw引起的崩溃率占总崩溃率已不足千分之一。在爱奇艺App中，小程序以及小游戏框架均有Qigsaw动态加载，目前已推广至全公司五个业务线团队使用。在2019年6月26日，Qigsaw已正式对外开源，地址是：https://github.com/iqiyi/Qigsaw
+Qigsaw在2019年1月正式在爱奇艺App上线，半年间经过数亿用户验证，由Qigsaw引起的崩溃率占总崩溃率已不足千分之一。在爱奇艺App中，小程序以及小游戏框架均有Qigsaw动态加载，目前已推广至全公司五个业务线团队使用。2019年6月26日，Qigsaw正式对外开源，地址是：https://github.com/iqiyi/Qigsaw
 
 Qigsaw接入简单，使用方便，从插件信息获取到插件APK下载最后到插件安装，您都不需要关心，即使是插件打包集成与插件分发您也不需要关心，我们统统为您解决，Qigsaw提供一条龙服务让开发者用的舒心、安心。
 
-同时，我们希望所有关注Qigsaw的开发者都能为此贡献一己之力，我们诚挚欢迎你们提出PR，共同完善Qigsaw，让国内开发者也能体验Android App Bundle。在Qigsaw github地址上有我本次GMTC宣讲的文档，更多细节可以阅读相关文档。
+同时，我们诚挚希望有志之士能为Qigsaw贡献一己之力，共同完善Qigsaw生态，让国内更多开发者体验到Android App Bundle的快感。
 
 最后，如果您认可Qigsaw，欢迎大家献上自己的小星星，star关注我们吧！
 

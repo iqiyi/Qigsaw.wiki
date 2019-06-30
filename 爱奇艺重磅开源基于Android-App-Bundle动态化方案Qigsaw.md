@@ -310,8 +310,9 @@ Qigsaw下载、安装split APKs均在主进程处理，split APKs的加载则发
 1. Split APKs的Application初始化。
 2. Split APKs的Content Provider动态加载。
 3. 多进程支持。
+4. 通过Tinker patch完成split APKs热更新。
 
-在此，我们重点介绍Qigsaw多进程功能。以下图场景为例。
+在此，我们首先介绍Qigsaw多进程功能。以下图场景为例。
 
 ![multiple_processes_support_sample](images/multiple_processes_support_sample.png)
 
@@ -333,6 +334,40 @@ Hook ClassLoader具体做了如下事情。
 3. 如加载完所有已安装未加载split APKs后依然出现ClassNotFoundException异常，则返回空四大组件类，防止进程崩溃。
 
 >如果split APKs某Activity的`exported`熟悉为true，那么该Activity可能会在split未安装的情况下被外界调起。当出现这种情况时，Qigsaw返回空Activity类防止进程崩溃。
+
+接着，我们介绍如何通过Tinker Patch热更新split APKs。
+
+![split_info_json_in_base](images/split_info_json_in_base.png)
+
+Qigsaw在打包过程中会生成关于包含split信息的`.json`文件，该文件存在base APK的assets目录下。其命名规则为`App版本号_Split信息版本号.json`。
+
+json文件记录的内容如下。
+
+```
+{
+  "qigsawId": "1.0.0_ddddf54",
+  "appVersionName": "1.0.0",
+  "splits": [
+    {
+      "splitName": "java",
+      "url": "assets://java.zip",
+      "builtIn": true,
+      "size": 13915,
+      "version": "1.1@1",
+      "md5": "9ea0f98381dea0d16a313ea9c09cc4aa",
+      "workProcesses": [
+        ":qigsaw",
+        ""
+      ],
+      "minSdkVersion": 14,
+      "dexNumber": 4
+    },
+    ...
+    ...
+}    
+```
+该文件记录着splits版本号以及下载地址，如果Tinker开启资源修复，我们就可以通过tinker patch更新该json文件，以此达到热更新splits目的。
+
 
 ## Qigsaw的未来希望有你参与
 

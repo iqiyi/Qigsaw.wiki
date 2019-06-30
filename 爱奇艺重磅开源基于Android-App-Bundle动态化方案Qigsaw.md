@@ -1,5 +1,3 @@
-## 爱奇艺重磅开源基于Android App Bundle动态化方案Qigsaw
-
 在2019GMTC全球大前端大会上，我们完成《基于Android App Bundle动态化方案探索》议题宣讲，并于2019年6月26号正式开源[Qigsaw](https://github.com/iqiyi/Qigsaw)。Qigsaw是爱奇艺自主研发的动态化框架，其核心优势如下：
 
 1. 利用Android App Bundle开发套件，极速开发体验。

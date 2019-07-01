@@ -3,7 +3,7 @@
 1. 利用Android App Bundle开发套件，极速开发体验。
 2. 支持Android App Bundle所有功能特性，"山寨"Play Core Library公开接口实现，开发者阅读官方文档即可愉快开发。
 3. 任何进程均可动态加载插件，支持Android四大组件动态加载。
-4. 如有您的应用有出海需求，可无缝切换至Android App Bundle方案。
+4. 如果您的应用有出海需求，可无缝切换至Android App Bundle方案。
 5. 仅一处Hook，少量私有API访问，保证框架稳定性。
 
 Android动态化方案，在国内已蓬勃发展数年之久，其核心目的是减少应用包体积，提升应用安装率。Google在减少应用包体积上的探索也从未停息，下面我们一起来看看Google在这方面的努力。
@@ -23,21 +23,21 @@ Android动态化方案，在国内已蓬勃发展数年之久，其核心目的�
 
 1. APK文件过大导致用户下载时长增加。
 
-2. 大量根本不会使用的代码和资源侵占用户磁盘空间。
+2. 大量不会被使用的代码和资源侵占用户磁盘空间。
 
 在国内，开发者一般都只会放一种CPU架构的so文件和一种屏幕分辨率资源文件，以此来减少包体积，但这种方式一定程度上会影响用户体验。
 
-从2012年至今，根据Google官方数据统计，应用包体积平均增长5倍左右，爱奇艺也不例外。
+根据Google官方数据统计，从2012年至今，应用包体积平均增长了5倍左右，爱奇艺也不例外。
 
 ![iqiyi_apk_size](images/iqiyi_apk_size.png)
 
-经过七年发展，爱奇艺越来越膨胀。
+经过七年发展，爱奇艺越来越"膨胀"。
 
-Google意识到包体积问题严峻性，于Android 5.0推出Multiple APK，旨在减少安装包体积。
+Google意识到包体积问题的严峻性，于Android 5.0推出Multiple APK，旨在减少安装包体积。
 
 ### Multiple APK
 
-Multiple APK是Google Play提供一个功能，它允许您的应用针对不同的设备配置发布不同的APKs。通过一张图来了解下其工作流程。
+Multiple APK是Google Play提供一个功能，它允许您的应用针对不同的设备配置发布不同的APK。通过一张图来了解下其工作流程。
 
 ![multiple_apk_sample](images/multiple_apk_sample.png)
 
@@ -188,7 +188,7 @@ Resources创建。
 
 ## 爱奇艺动态化框架Qigsaw
 
-在2018年上半年，我们就开始调研动态组件化方案调研。起初方案是基于Instant App方案实现，当整体功能基本实现后，Google于2018年Google IO大会上推出Android App Bundle。在调研Android App Bundle之后，我们发现Android App Bundle完全符合最初的需求。
+在2018年上半年，我们就进行动态组件化方案的调研。起初方案是基于Instant App方案实现，当整体功能基本实现后，Google于2018年Google IO大会上推出Android App Bundle。在调研Android App Bundle之后，我们发现Android App Bundle完全符合最初的需求。
 
 依据我们最初设计初衷和Android App Bundle特点，总结出Qigsaw应满足以下核心特点。
 
@@ -227,7 +227,7 @@ Resources创建。
 
 ![qigsaw_debug_flow](images/qigsaw_debug_flow.png)
 
-Android App Bundle为dynamic feature提供全新插件`com.android.dynamic-feature`,它的编译产物是`.apk`文件。当您的项目编译完成后，Android Studio通过命令`adb install-multiple`命令将base apk和split apks安装至您的手机。如果您的开发手机系统版本低于5.0，则会依据当前手机设备组装成一个完成apk文件安装至该手机。
+Android App Bundle为dynamic feature提供全新插件`com.android.dynamic-feature`,它的编译产物是`.apk`文件。当您的项目编译完成后，Android Studio通过命令`adb install-multiple`命令将base apk和split apks安装至您的手机。如果您的开发手机系统版本低于5.0，则会依据当前手机设备组装成一个完整apk文件安装至该手机。
 >vivo手机不支持split APKs功能，因此在开发过程中请选取其他手机。或者使用Qigsaw打包插件提供的qigsawAssemble${variantName}命令
 
 在发布阶段，Qigsaw提供打包插件让开发者享受一条龙服务，开发者不必关心dynamic feature的上传分发。
@@ -316,7 +316,7 @@ Qigsaw下载、安装split APKs均在主进程处理，split APKs的加载则发
 
 ![multiple_processes_support_sample](images/multiple_processes_support_sample.png)
 
-依据Qigsaw安装、加载split APKs原则，当游戏APK安装完成后，就会在主进程完成加载。在游戏APK中有两个Activity，他们所处进程不同。当启动`GameActivity01`时，页面正常启动。但当启动`GameActivity02`，您的App会出现崩溃。原始是`GameActivity02`是运行在`:game`进程，游戏APK仅在主进程加载，并没在`:game`进程加载，因此系统会抛出ClassNotFoundException异常。
+依据Qigsaw安装、加载split APKs原则，当游戏APK安装完成后，就会在主进程完成加载。在游戏APK中有两个Activity，他们所处进程不同。当启动`GameActivity01`时，页面正常启动。但当启动`GameActivity02`，您的App会出现崩溃。原因是`GameActivity02`运行在`:game`进程，游戏APK仅在主进程加载，并未在`:game`进程加载，因此系统会抛出ClassNotFoundException异常。
 
 为解决这类问题，Qigsaw提供了如下解决方案。
 

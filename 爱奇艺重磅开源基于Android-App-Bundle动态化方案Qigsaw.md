@@ -327,7 +327,7 @@ Qigsaw下载、安装split APKs均在主进程处理，split APKs的加载则发
 
 第二种方案解决的场景是`:game`进程已经启动并正在运行。
 
-Hook ClassLoader具体做了如下事情。
+Hook PathClassLoader具体做了如下事情。
 
 1. 当出现ClassNotFoundException时，判断该类是否为splits四大组件。
 2. 当异常类为splits四大组件时，加载所有已安装未加载split APKs。
@@ -379,4 +379,4 @@ Qigsaw接入简单，使用方便，从插件信息获取到插件APK下载最�
 
 最后，如果您认可Qigsaw，欢迎大家献上自己的小星星，star关注我们吧！
 
-有任何问题，请邮箱联系kisson_cjw@hotmail.com。
+有任何问题，请邮箱联系kissonchen@qiyi.com。

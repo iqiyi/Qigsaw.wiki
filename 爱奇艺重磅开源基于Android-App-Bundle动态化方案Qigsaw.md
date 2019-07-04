@@ -1,4 +1,6 @@
-在2019GMTC全球大前端大会上，我们完成《基于Android App Bundle动态化方案探索》议题宣讲，并于2019年6月26号正式开源[Qigsaw](https://github.com/iqiyi/Qigsaw)。Qigsaw是爱奇艺自主研发的动态化框架，其核心优势如下：
+在2019GMTC全球大前端大会上，我们完成《基于Android App Bundle动态化方案探索》议题宣讲，并于2019年6月26号正式开源[Qigsaw](https://github.com/iqiyi/Qigsaw)。
+
+Qigsaw是爱奇艺自主研发的动态化框架，其核心优势如下：
 
 1. 利用Android App Bundle开发套件，极速开发体验。
 2. 支持Android App Bundle所有功能特性，"山寨"Play Core Library公开接口实现，开发者阅读官方文档即可愉快开发。
@@ -154,7 +156,7 @@ ClassLoader创建。
 
 通过`createOrUpdateClassLoaderLocked`方法名，可以知道该方法是用于创建和更新ClassLoader。该方法有两个核心步骤。
 
-1. 如果`mClassLoader`为空则创建PathClassLoader实例。
+1. 如果`mClassLoader`为空，则创建PathClassLoader实例。
 
 2. 如果`addedPaths`不为空，则更新PathClassLoader实例。
 
@@ -371,11 +373,7 @@ json文件记录的内容如下。
 
 ## Qigsaw的未来希望有你参与
 
-Qigsaw在2019年1月正式在爱奇艺App上线，半年间经过数亿用户验证，由Qigsaw引起的崩溃率占总崩溃率已不足千分之一。在爱奇艺App中，小程序以及小游戏框架均有Qigsaw动态加载，目前已推广至全公司五个业务线团队使用。2019年6月26日，Qigsaw正式对外开源，地址是：https://github.com/iqiyi/Qigsaw
-
-Qigsaw接入简单，使用方便，从插件信息获取到插件APK下载最后到插件安装，您都不需要关心，即使是插件打包集成与插件分发您也不需要关心，我们统统为您解决，Qigsaw提供一条龙服务让开发者用的舒心、安心。
-
-同时，我们诚挚希望有志之士能为Qigsaw贡献一己之力，共同完善Qigsaw生态，让国内更多开发者体验到Android App Bundle的快感。
+Qigsaw 在 2019 年 1 月正式在爱奇艺 App 上线，半年间经过数亿用户验证，由 Qigsaw 引起的崩溃率占总崩溃率已不足千分之一。在爱奇艺 App 中，小程序以及小游戏框架均由 Qigsaw 动态加载，目前已推广至全公司五个业务线团队使用。2019 年 6 月 26 日，Qigsaw 正式对外开源，我们希望有志之士能为 Qigsaw 贡献一己之力，共同完善 Qigsaw 生态，让国内更多开发者体验到 Android App Bundle 的快感。
 
 最后，如果您认可Qigsaw，欢迎大家献上自己的小星星，star关注我们吧！
 

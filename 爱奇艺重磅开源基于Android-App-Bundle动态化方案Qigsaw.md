@@ -229,7 +229,7 @@ Resources创建。
 
 ![qigsaw_debug_flow](images/qigsaw_debug_flow.png)
 
-Android App Bundle为dynamic feature提供全新插件`com.android.dynamic-feature`,它的编译产物是`.apk`文件。当您的项目编译完成后，Android Studio通过命令`adb install-multiple`命令将base apk和split apks安装至您的手机。如果您的开发手机系统版本低于5.0，则会依据当前手机设备组装成一个完整apk文件安装至该手机。
+Android App Bundle为dynamic feature提供全新插件`com.android.dynamic-feature`,它的编译产物是`.apk`文件。当您的项目编译完成后，Android Studio通过`adb install-multiple`命令将base apk和split apks安装至您的手机。如果您的开发手机系统版本低于5.0，则会依据当前手机设备组装成一个完整apk文件安装至该手机。
 >vivo手机不支持split APKs功能，因此在开发过程中请选取其他手机。或者使用Qigsaw打包插件提供的qigsawAssemble${variantName}命令
 
 在发布阶段，Qigsaw提供打包插件让开发者享受一条龙服务，开发者不必关心dynamic feature的上传分发。

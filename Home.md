@@ -58,6 +58,28 @@ Qigsaw 打包插件做的事情很少，因此当Android Gradle Plugin 或者 Gr
 5. 插件模块代码中如果使用`System.load(..)`方式加载插件so文件，请改为`System.loadLibrary(...)`方式加载。 
 6. 其他更多已知问题请参考[Android App Bundles](https://developer.android.com/guide/app-bundle/#known_issues)。
 
+### 接入指引
+
+#### 实现插件上传CDN功能
+
+Qigsaw 打包插件会在编译期间将插件上传需要动态加载的插件，因此您必须实现SplitApkUploader才能将split APK上传到您的CND服务器。
+
+具体实现可参考[SampleSplitApkUploader](./app/src/main/groovy/com/iqiyi/qigsaw/buildtool/gradle/sample/upload/SampleSplitApkUploader.groovy)。
+
+#### 自定义下载器
+
+考虑到每个app都有自身的下载器，因此Qigsaw不提供具体下载服务而是暴露下载接口定义，交由接入方实现。Downloader需具有以下功能。
+
+1. sessionId唯一标识组任务。
+2. 支持组任务下载，取消组任务。
+3. 所有文件下载完成算作一次任务成功，下载过程中能返回所有已下载文件大小。
+4. 根据sessionId，能查询组任务下载状态。
+5. 能够设置组任务下载优先级，用于立即或延时安装插件。
+6. 如果文件已经下载，则不再下载。
+
+具体实现细节可参考[SampleDownloader](./app/src/main/java/com/iqiyi/qigsaw/sample/downloader/SampleDownloader.java)。
+
+
 
 ## 其他文章
 

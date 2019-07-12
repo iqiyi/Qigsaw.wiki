@@ -52,7 +52,7 @@
 
 ## 实现步骤
 
-自定义qigsaw上传插件，开发者可直接将开源代码sample中的`buildSrc`模块拷贝至项目中，具体可查看sample中的实现。
+自定义qigsaw上传插件，开发者可直接将`qigsaw-android-sample`中 [buildSrc](https://github.com/iqiyi/Qigsaw/tree/master/qigsaw-android-sample/buildSrc) 模块拷贝至你的项目中。
 
 ![10_自定义上传插件.png](./images/10_custom_upload.png)
 
@@ -60,7 +60,7 @@
 
 实现Downloader接口。
 
-sample中的Downloader是依据[流利说FileDownloader](https://github.com/lingochamp/FileDownloader)实现地组下载器，用于下载插件，qigsaw已经提供`Downloader`接口，开发者只需实现该接口即可，Downloader需具有以下功能。
+`qigsaw-android-sample`中[Downloader](https://github.com/iqiyi/Qigsaw/tree/master/downloader)是依据[流利说FileDownloader](https://github.com/lingochamp/FileDownloader)实现地组下载器，用于下载插件，qigsaw已经提供`Downloader`接口，开发者只需实现该接口即可，Downloader需具有以下功能。
 
 1. sessionId唯一标识组任务。
 2. 支持组任务下载，取消组任务。
@@ -73,13 +73,13 @@ sample中的Downloader是依据[流利说FileDownloader](https://github.com/ling
 
 ---
 
-在app中加载并调用dynamicFeature中的Activity，具体实现可参照sample。
+在app中加载并调用dynamicFeature中的Activity，具体实现可参照[QigsawInstaller](https://github.com/iqiyi/Qigsaw/blob/master/app/src/main/java/com/iqiyi/qigsaw/sample/QigsawInstaller.java)或者[playcore](https://developer.android.com/guide/app-bundle/playcore)。
 
 ![16_mainActivity.png](./images/16_mainActivity.png)
 
 ---
 
-实现Application，对qigsaw进行各项初始化配置，比如引入下载器设置监听等，注意在AndroidManifest中对application进行声明。
+自定义Application，对qigsaw进行各项初始化配置等。
 
 ![17_qigsawApplication.png](./images/17_qigsawApplication.png)
 

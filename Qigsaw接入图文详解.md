@@ -26,15 +26,6 @@
 
 在`app/build.gradle`应用`com.iqiyi.qigsaw.application`插件，并引入`qigsaw-core-library`依赖。
 
-其中`downloader`是依据`流利说`实现地组下载器，用于下载插件，qigsaw已经提供`Downloader`接口，开发者只需实现该接口即可，Downloader需具有以下功能。
-
-1. sessionId唯一标识组任务。
-2. 支持组任务下载，取消组任务。
-3. 所有文件下载完成算作一次任务成功，下载过程中能返回所有已下载文件大小。
-4. 根据sessionId，能查询组任务下载状态。
-5. 能够设置组任务下载优先级，用于立即或延时安装插件。
-6. 如果文件已经下载，则不再下载。
-
 ![5_应用插件.png](./images/5_apply_plugin.png)
 
 ---
@@ -68,6 +59,15 @@
 ---
 
 实现Downloader接口。
+
+sample中的Downloader是依据[流利说FileDownloader](https://github.com/lingochamp/FileDownloader)实现地组下载器，用于下载插件，qigsaw已经提供`Downloader`接口，开发者只需实现该接口即可，Downloader需具有以下功能。
+
+1. sessionId唯一标识组任务。
+2. 支持组任务下载，取消组任务。
+3. 所有文件下载完成算作一次任务成功，下载过程中能返回所有已下载文件大小。
+4. 根据sessionId，能查询组任务下载状态。
+5. 能够设置组任务下载优先级，用于立即或延时安装插件。
+6. 如果文件已经下载，则不再下载。
 
 ![15_sampleDownloader.png](./images/15_sampleDownloader.png)
 

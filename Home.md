@@ -4,7 +4,7 @@
 
 - [介绍](#介绍)
 
-	- [Android App Bundle是什么？](#Android App Bundle是什么？)
+	- [关于Android App Bundle](#关于AAB)
 	- [为什么选择Qigsaw](#为什么选择Qigsaw)
 
 - [快速开始](#快速开始)
@@ -15,13 +15,13 @@
   		- [插件下载器](#插件下载器)
   		- [Qigsaw初始化](#Qigsaw初始化)
   		- [自定义用户确认框](#自定义用户确认框)
+
   - [插件开发](#插件开发)
 		- [打包指令](#打包指令)
 		- [安装插件](#安装插件)
 		- [插件启动](#插件启动)
 
-- [如何热修插件？](# 如何热修插件？)
-
+- [如何热修插件](#如何热修插件)
 	- [Qigsaw插件更新步骤](#Qigsaw插件更新步骤)
 		- [创建插件更新所需分支](#创建插件更新所需分支)
     	- [修改插件版本号](#修改插件版本号)
@@ -40,7 +40,7 @@
 
 Qigsaw 是爱奇艺提供的一套**基于 Android App Bundle 的动态化方案**，无需谷歌 Play Service 即可在国内体验 Android App Bundle开发工具。它支持动态下发插件 APK，让应用能够在不重新安装的情况下实现动态安装插件。
 
-#### Android App Bundle是什么？
+### 关于AAB
 
 [Android App Bundles](https://developer.android.com/platform/technology/app-bundle)（以下简称AAB）是2018年Google I/O大会带来的一款全新动态化框架，与Instant App不同，AAB是借助Split Apk完成动态加载。AAB的技术特点如下：
 
@@ -60,7 +60,7 @@ Qigsaw 是爱奇艺提供的一套**基于 Android App Bundle 的动态化方案
 
 AAB是一个动态化框架，它是利用Android Framework提供的split apks功能完成。所有安装split apk工作均是通过IPC交由google play完成。
 
-#### 为什么选择Qigsaw
+### 为什么选择Qigsaw
 
 由于国内无法使用Google Play商店，开发者即使将app打包成AAB格式也无法将其拆解下发到客户端。所以Qigsaw利用AAB开发套件，“山寨”Play Core Library公开接口实现，支持AAB所有功能特性，给开发者带来原生般的极速开发体验。Qigsaw的核心优势如下：
 
@@ -109,14 +109,14 @@ Qigsaw 目前在爱奇艺内部已有五个业务团队在使用，包括爱奇�
 Qigsaw 打包插件做的事情很少，因此当Android Gradle Plugin 或者 Gradle 升级时，Qigsaw 适配起来非常简单。然而国内插件化方案打包插件升级进度很慢，有些根本不再适配，严重阻碍开发效率。
 
 ## 快速开始
-#### 开发环境
+### 开发环境
 
 在 Android Studio 3.2 或更高版本、Unity 2018.3 与 2017.4.17，以及 Cocos Creator 2.0.9 或更高版本中受支持。Qigsaw完全利用AAB的开发工具实现，开发环境与AAB要求一致。
 
 
 > Android Studio版本是3.2+，那么Gradle版本最好配置4.10.1（低于5.0版本），否则可能会引起一些编译问题。
 
-#### 接入步骤
+### 接入步骤
 
 Qigsaw提供了与AAB相似的接入方式，开发人员只需在gradle中进行配置引入。
 
@@ -241,9 +241,9 @@ android {
 ...
 ```
 
-#### 接口实现
+### 接口实现
 
-##### 插件上传器
+#### 插件上传器
 
 Qigsaw在app编译过程中将插件上传至您的CDN服务器，`Qigsaw-Gradle-Plugin`提供[SplitApkUploader](https://github.com/iqiyi/Qigsaw/blob/master/buildSrc/src/main/groovy/com/iqiyi/qigsaw/buildtool/gradle/upload/SplitApkUploader.groovy)接口供开发者实现插件上传逻辑。
 
@@ -260,7 +260,7 @@ interface SplitApkUploader {
 
 具体实现可参考`qigsaw-android-sample`中 [buildSrc](https://github.com/iqiyi/Qigsaw/tree/master/qigsaw-android-sample/buildSrc)相关代码逻辑。
 
-##### 插件下载器
+#### 插件下载器
 
 Qigsaw-Core-Library提供[Downloader](https://github.com/iqiyi/Qigsaw/blob/master/qigsaw-android/splitdownloader/src/main/java/com/iqiyi/android/qigsaw/core/splitdownload/Downloader.java)接口供开发者实现插件下载逻辑。考虑到app自身一般都有下载器模块，因此Qigsaw仅给出接口定义。
 
@@ -311,7 +311,7 @@ public interface Downloader {
 
 `qigsaw-android-sample`提供基于英语流利说[FileDownloader](https://github.com/lingochamp/FileDownloader)实现的组任务下载器[downloader](https://github.com/iqiyi/Qigsaw/tree/master/downloader)，开发者可参考该示例完成自定义Downloader实现。
 
-##### Qigsaw初始化
+#### Qigsaw初始化
 
 自定义Application，通过[SplitConfiguration](https://github.com/iqiyi/Qigsaw/blob/master/qigsaw-android/splitcore/src/main/java/com/iqiyi/android/qigsaw/core/SplitConfiguration.java)可对Qigsaw进行各项初始化配置等。具体操作可查看`qigsaw-android-sample`->`com.iqiyi.qigsaw.sample.QigsawApplication`。
 
@@ -362,7 +362,7 @@ public class QigsawApplication extends Application {
 }
 ```
 
-##### 自定义用户确认框
+#### 自定义用户确认框
 
 Android App Bundle 中有规定当使用蜂窝网络下载插件时，插件总大小超过 10M 需要用户确认是否继续下载。Qigsaw 同样采用该策略，不过相比 Android App Bundle 一刀切的方案，Qigsaw 提供更灵活接入方式。
 
@@ -425,9 +425,10 @@ public final class SampleObtainUserConfirmationDialog extends ObtainUserConfirma
 ```
 
 
-#### 插件开发
+### 插件开发
 
-##### 打包指令
+
+#### 打包指令
 
 完成qigsaw相关配置就可在Gradle侧边栏中(`projectName`->`Tasks`->`qigsaw`)看到qigsaw提供的打包命令。
 
@@ -486,7 +487,7 @@ public final class SampleObtainUserConfirmationDialog extends ObtainUserConfirma
 }
 ```
 
-##### 安装插件
+#### 安装插件
 
 开发过程中，提供两种方式安装插件：
 
@@ -494,7 +495,7 @@ public final class SampleObtainUserConfirmationDialog extends ObtainUserConfirma
 
 - 另一种是，通过 `qigsawAssembleDebug` ，将打包生成的 `app.apk` (插件内置在base Apk的assets目录下)通过 `abd install [apk-path]` 安装至设备即可。
 
-##### 插件启动
+#### 插件启动
 
 Qigsaw 完成"山寨" [Play Core Library]((https://developer.android.com/guide/app-bundle/playcore)) 公开接口实现，因此插件启动实现您可以阅读官方开发文档。
 
@@ -513,7 +514,7 @@ installManager.startInstall(request);
 
 监听设置及具体实现可参考源码中的`qigsaw-android-sample`进行。
 
-## 如何热修插件？
+## 如何热修插件
 
 Qigsaw本身支持插件的热更新，用户无需重新安装base Apk就可以下载更新插件。Qigsaw不支持AndroidManifest修改，例如新增四大组件。
 

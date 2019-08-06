@@ -602,7 +602,7 @@ public static boolean updateSplits(Context context,
 
 国内很多App都已接入Tinker，并在热修方面发挥着很大的作用。兼容性方面，Qigsaw与Tinker能够达到完美结合，但是需要Tinker的版本支持`AAPT2`。
 
-此外通过Tinker也能够更新Qigsaw的插件，在[爱奇艺重磅开源基于Android-App-Bundle动态化方案Qigsaw](https://github.com/iqiyi/Qigsaw/wiki/爱奇艺重磅开源基于Android-App-Bundle动态化方案Qigsaw)文章中有相关介绍。
+此外通过Tinker也能够更新Qigsaw的插件，在[2019-GMTC之Qigsaw宣讲总结](https://github.com/iqiyi/Qigsaw/wiki/2019-GMTC%E4%B9%8BQigsaw%E5%AE%A3%E8%AE%B2%E6%80%BB%E7%BB%93)文章中有相关介绍。
 
 `Qigsaw-Gradle-Plugin`会将与Qigsaw相关Gradle项目配置信息注入至App工程的`BuildConfig`中，如下。
 

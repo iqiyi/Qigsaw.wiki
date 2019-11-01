@@ -5,7 +5,7 @@
 本系列将以已下章节分别介绍。
 
 - Android App Bundles 简介
-   - [Android App Bundles 初窥门径](#关于AAB)
+   - [Android App Bundles 初窥门径](Android App Bundle 初窥门径.md)
 	- Android App Bundles 加载原理
 
 - Qigsaw 打包插件流程分析

@@ -8,7 +8,7 @@ splitInfoVersion                    | 1.0.0    | 插件信息 JSON 文件版本�
 applyMapping                        | null     |  上一次构建所生成的 mapping 文件，当插件更新时，必须配置  |
 releaseSplitApk                     | false    |   决定动态插件在编译期间是否上传 CDN，推荐 Debug 阶段为 false，Release阶段为true |
 
-> 插件是否上传 CDN，由两个因素解决。一是 `releaseSplitApk` 必须设置为 true，而是插件 AndroidManifest 文件`onDemand` 熟悉设置为 true。
+> 插件是否上传 CDN，由两个因素解决。一是 `releaseSplitApk` 必须设置为 true，二是插件 AndroidManifest 文件`onDemand` 熟悉设置为 true。
 
 ## Gradle 构建命令
 

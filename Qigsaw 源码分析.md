@@ -8,7 +8,7 @@
    - [Android App Bundles 初窥门径](https://github.com/iqiyi/Qigsaw/wiki/Qigsaw-源码分析之-Android-App-Bundle-初窥门径)
 	- Android App Bundles 加载原理
 
-- Qigsaw 打包插件流程分析
+- [Qigsaw 打包插件流程分析](https://github.com/iqiyi/Qigsaw/wiki/Qigsaw-源码分析之打包插件流程分析)
 
 - Qigsaw 插件代码加载详解
 

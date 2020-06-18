@@ -159,7 +159,7 @@ buildscript {
     }
     dependencies {
         classpath 'com.android.tools.build:gradle:3.3.2'
-        classpath 'com.iqiyi.android.qigsaw:gradle-plugin:1.1.4'
+        classpath 'com.iqiyi.android.qigsaw:gradle-plugin:1.4.0'
     }
 }
 ```
@@ -175,7 +175,7 @@ apply plugin: 'com.iqiyi.qigsaw.application'
 dependencies {
     implementation fileTree(dir: 'libs', include: ['*.jar'])
     ......
-    implementation 'com.iqiyi.android.qigsaw:splitcore:1.1.4'
+    implementation 'com.iqiyi.android.qigsaw:splitcore:1.4.0'
     ......
 }
 ```
@@ -186,34 +186,56 @@ dependencies {
 qigsawSplit {
 
     /**
-     * 可选项，默认为null
-     * 如果插件需要热更新，必须指定old apk文件路径。
+     * Whether repack base apk with 7z format.
+     * default value is {@code false}
      */
-    oldApk = projectDir.getPath() + "/qigsaw/app.apk"
-    
-    /**
-     * 可选项, 默认为'null'
-     * 限制插件运行的进程，如果配置插件名，插件仅运行在其AndroidManifest文件声明的所有进程（android:process标签）。否则，所有进程均可运行该插件。
-     */
-    restrictWorkProcessesForSplits = ['qigsaw_feature']
+    use7z = false
 
     /**
-     * 可选项，默认为1.0.0 
-     * 插件信息 JSON 文件版本号，当插件更新时，必须修改其值。
+     * optional，default 'null'
+     * if you want to update split version, oldApk must be set.
      */
-    splitInfoVersion '1.0.0'
+    oldApk = "${qigsawPath}/app.apk"
 
     /**
-     * 可选项，默认为null
-     * 如果插件需要热更新，需要指定old apk生成的mapping文件。
+     * optional，default 'null'
+     * if you want to update splits, applyMapping must be set.
      */
-    applyMapping projectDir.getPath() + '/qigsaw/mapping.txt'
-    
+    applyMapping = "${qigsawPath}/mapping.txt"
+
     /**
-     * 可选项，默认为false
-     * 控制app编译期间是否上传插件至CDN。推荐Debug阶段为false，Release阶段为true。
+     * optional, default 'false'
+     * Whether upload all split APKs to CDN, ignored 'onDemand' declared in split AndroidManifest file.
      */
-    releaseSplitApk false
+    releaseSplitApk = false
+
+    /**
+     * Whether build multiple APKs for ABIs
+     */
+    multipleApkForABIs = true
+
+    /**
+     * optional, default '1.0.0'
+     * when update splits, you need upgrade value of splitInfoVersion
+     */
+    splitInfoVersion = '1.0.0'
+
+    /**
+     * optional, default 'null'
+     *
+     * restrict split only work in processes which declared in split AndroidManifest file.
+     */
+    restrictWorkProcessesForSplits = ['java']
+
+    /**
+     * Split fragments which would be loaded by activities of base apk.(Not all fragments in split apk)
+     */
+    splitEntryFragments = ['com.iqiyi.qigsaw.sample.java.JavaSampleFragment']
+
+    /**
+     * Activities of base apk which would load split's fragments or resources.
+     */
+    baseContainerActivities = ["com.iqiyi.qigsaw.sample.MainActivity"]
 }
 ```
 
@@ -439,49 +461,67 @@ public final class SampleObtainUserConfirmationDialog extends ObtainUserConfirma
 ![qigsaw_apk_format](./images/qigsaw_apk_format.png)
 
 
+如果插件内置，则插件将会以`dynamicfeatureName.zip`文件命名形式内置在base Apk的assets/qigsaw目录下。
 
-如果插件内置，则插件将会以`dynamicfeatureName.zip`文件命名形式内置在base Apk的assets目录下。
-
-插件信息文件以`qigsaw_appVersionName_splitInfoVersion.json`文件命名形式内置base Apk的assets目录下，该文件记录插件名、下载地址，插件大小等信息。
+插件信息文件以`qigsaw_appVersionName_splitInfoVersion.json`文件命名形式内置base Apk的assets/qigsaw目录下，该文件记录插件名、下载地址，插件大小等信息。
 
 ```json
 {
-  "qigsawId": "1.0.0_813d13d",
-  "appVersionName": "1.0.0",//app版本号
+  "qigsawId": "1.0.0_9e81a29",
+  "appVersionName": "1.0.0",
   "splits": [
     {
-      "splitName": "java", //插件名
-      "url": "assets://java.zip", //插件下载地址，内置插件以"assets://"开头。
-      "builtIn": true, //是否为内置插件
-      "size": 11897, //插件apk文件大小
-      "version": "1.1@1", //插件版本号
-      "md5": "8c9111d88509fd5767f8eb8b6520c790", //插件apk文件md5值
-      "workProcesses": [ //插件工作进程，读取的是插件AndroidManifest文件中"android:process"的指
-        ":qigsaw",
-        ""
-      ],
-      "minSdkVersion": 14, //最低支持的sdk版本，可大于base app中声明的最低版本
-      "dexNumber": 2 //插件apk中dex的数目
-    }
-    {
       "splitName": "native",
-      "url": "assets://native.zip",
       "builtIn": true,
-      "size": 17808,
+      "onDemand": true,
       "version": "1.0@1",
-      "md5": "989f02a21e97e7881b26e21d4e384d48",
       "minSdkVersion": 14,
       "dexNumber": 2,
-      "libInfo": {
-        "abi": "armeabi-v7a",//插件so支持的abi
-        "libs": [
-          {
-            "name": "libhello-jni.so",//插件so文件名
-            "md5": "5597a187d58e395e746e65c8ff282446",//插件so文件md5值
-            "size": 13948//插件so文件大小
-          }
-        ]
-      }
+      "workProcesses": [
+        ""
+      ],
+      "apkData": [
+        {
+          "abi": "x86",//该apk只包含插件so，不包括dex和res。
+          "url": "assets://qigsaw/native-x86.zip",
+          "md5": "ffd381956867211187d20d5719f6b1e7",
+          "size": 8539
+        },
+        {
+          "abi": "arm64-v8a",
+          "url": "assets://qigsaw/native-arm64-v8a.zip",
+          "md5": "89f92ff123c2f048f34ff9b29125f46f",
+          "size": 8545
+        },
+        {
+          "abi": "master",
+          "url": "assets://qigsaw/native-master.zip",
+          "md5": "46746bddb14e1fdd546115a57f114865",
+          "size": 12824
+        }
+      ],
+      "libData": [
+        {
+          "abi": "x86",
+          "jniLibs": [
+            {
+              "name": "libhello-jni.so",
+              "md5": "33e3ad5634e7034b946533e9d670439e",
+              "size": 5536
+            }
+          ]
+        },
+        {
+          "abi": "arm64-v8a",
+          "jniLibs": [
+            {
+              "name": "libhello-jni.so",
+              "md5": "50bf7cdb8edb8af9c36bfe07bf661cee",
+              "size": 5824
+            }
+          ]
+        }
+      ]
     }
   ]
 }
@@ -580,11 +620,15 @@ qigsawSplit {
 
 - old apk应用规则
 
-插件更新情况下，始终应用app首次发布生成的apk文件。
+插件首次更新，应用app首次发布生成的apk文件。
+
+插件二次更新，应用插件第一次更新生成的apk文件。以此类推。
 
 - 关于不同渠道
 
 某些应用不同渠道其mapping文件不一样，因此需要针对这些渠道分别打包发布。
+
+- 插件修复执行的命令还是qigsawAssemble${VariantName}
 
 #### 上传插件信息文件
 
@@ -604,33 +648,20 @@ public static boolean updateSplits(Context context,
 
 此外通过Tinker也能够更新Qigsaw的插件，在[2019-GMTC之Qigsaw宣讲总结](https://github.com/iqiyi/Qigsaw/wiki/2019-GMTC%E4%B9%8BQigsaw%E5%AE%A3%E8%AE%B2%E6%80%BB%E7%BB%93)文章中有相关介绍。
 
-`Qigsaw-Gradle-Plugin`会将与Qigsaw相关Gradle项目配置信息注入至App工程的`BuildConfig`中，如下。
+`Qigsaw-Gradle-Plugin`会将与Qigsaw相关Gradle项目配置信息注入至App工程的`QigsawConfig`中，如下。
 
 ```
-public final class BuildConfig {
-    public static final boolean DEBUG = Boolean.parseBoolean("true");
-    public static final String APPLICATION_ID = "com.iqiyi.qigsaw.sample";
-    public static final String BUILD_TYPE = "debug";
-    public static final String FLAVOR = "";
-    public static final int VERSION_CODE = 271;
-    public static final String VERSION_NAME = "1.0.0";
-    /**
-     * split-info版本号。形式为appVersion_splitInfoVerison。
-     */
-    public static final String DEFAULT_SPLIT_INFO_VERSION = "1.0.0_1.0.0";
-    /**
-     * qigsawId，用于匹配split apks和base apk关系。
-     * 其规则是app版本号加上当前git的commit id。
-     */
-    public static final String QIGSAW_ID = "1.0.0_ddddf54";
-    /**
-     * 记录所有split名字。
-     */
-    public static final String[] DYNAMIC_FEATURES = {"java", "assets", "native"};
+public final class QigsawConfig {
+  public static final boolean QIGSAW_MODE = Boolean.parseBoolean("true");
+  public static final String QIGSAW_ID = "1.0.0_9e81a29";
+  public static final String VERSION_NAME = "1.0.0";
+  public static final String DEFAULT_SPLIT_INFO_VERSION = "1.0.0_1.0.0";
+  public static final String[] DYNAMIC_FEATURES = {"java","assets","native"};
 }
+
 ```
 
-Tinker Patch打包过程中`BuildConfig`内容会被改变，因此您需要忽略`BuildConfig`内容改变。在`tinker.gradle`文件增加如下配置。
+Tinker Patch打包过程中`QigsawConfig`内容会被改变，因此您需要忽略`QigsawConfig`内容改变。在`tinker.gradle`文件增加如下配置。
 
 ```
         dex {
@@ -646,12 +677,10 @@ Tinker Patch打包过程中`BuildConfig`内容会被改变，因此您需要忽�
              */
             
             //指app工程生成的BuildConfig.java文件。
-            loader = ["${yourPackageNameInAppManifestFile}.BuildConfig"
+            loader = ["${yourApplicationId}.QigsawConfig"
             ]
         }
 ```
-
-在`loader`配置`${yourPackageNameInAppManifestFile}.BuildConfig`类，`yourPackageNameInAppManifestFile`指的是您app工程manifest文件所声名的包名。
 
 ## 常见问题答疑
 
@@ -691,23 +720,6 @@ Tinker Patch打包过程中`BuildConfig`内容会被改变，因此您需要忽�
   ![assembleRelease_error](./images/assembleRelease_error.png)
   
   **A：**插件必须配置签名，打debug包如果未配置签名系统会采用默认的签名，但打release包必须使用开发者自己的签名。
-
-- **Q：打包过程中插件中包含多CPU架构平台的so为什么会打包失败？**
-
-  ![abi_error](./images/abi_error.png)
-
-  **A：**该错误是没有在该插件配置abi过滤导致的，Qigsaw 目前只支持单CPU架构平台的so。
-
-  ```groovy
-  android{
-      defaultConfig{
-          ndk{
-              abiFilter 'armeabi-v7a'
-          }
-      }
-  }
-  
-  ```
 
   
 

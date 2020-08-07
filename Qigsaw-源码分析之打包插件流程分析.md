@@ -113,7 +113,7 @@ public static void loadLibrary(Context context, String libraryName) {
 
 > PlayCoreLibrary 是 Google 提供 Android App Bundles 安装 dynamic feature 使用，非开源。
 
-原因是 **callerClass** 是 SplitInstallHelper，它是由 PathClassLoader 加载。首先来看 **System.loadLibrart(String libName)** 源码。
+原因是 **callerClass** 是 SplitInstallHelper，它是由 PathClassLoader 加载。首先来看 **System.loadLibrary(String libName)** 源码。
 
 ```
     @CallerSensitive
@@ -166,7 +166,7 @@ public static void loadLibrary(Context context, String libraryName) {
 
 在 **MULTIPLE\_CLASSLOADER** 方式下，使用 **SplitInstallHelper#loadLibrary(...)** 加载插件 so，**callerClass** 是 SplitInstallHelper，其对应 ClassLoader 是 PathClassLoader（正常情况下）。然而每个插件由独立 [SplitDexClassLoader](https://github.com/iqiyi/Qigsaw/blob/master/qigsaw-android/splitloader/src/main/java/com/iqiyi/android/qigsaw/core/splitload/SplitDexClassLoader.java) 加载，因此 PathClassLoader 中是无法找到插件对应 so 文件，进入抛出 UnsatisfiedLinkError 错误。
 
-为保证 **callerClass** 是对应插件中的类，SplitResourcesLoaderTransform 为每个插件创建一个类用于调用 **System.loadLibrart(String libName)** 方法。
+为保证 **callerClass** 是对应插件中的类，SplitResourcesLoaderTransform 为每个插件创建一个类用于调用 **System.loadLibrary(String libName)** 方法。
 
 ### 插件升级
 
